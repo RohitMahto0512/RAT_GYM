@@ -1,0 +1,56 @@
+<!-- <?php
+    session_start();
+    $conn = mysqli_connect("localhost", "root", "", "gym");
+
+    $error = "";
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['User'])) {
+        $user = $_POST['User'];
+
+        // It's better to use prepared statements to prevent SQL injection
+        $stmt = $conn->prepare("SELECT * FROM register WHERE username = ?");
+        $stmt->bind_param("s", $user);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($result->num_rows > 0) {
+            $_SESSION["username"] = $user;
+            header("Location: login1.php"); // redirect to dashboard or logged-in page
+            exit();
+        } else {
+            $error = "1"; // user not found
+        }
+    }
+?> -->
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="login.css">
+    <title>Login</title>
+</head>
+<body>
+    <div class="loginbox">
+        <img src="images/avatar.jpg" class="avatar">
+        <h1>Login Here</h1>
+        <form method="post" action="">
+            <p>Username</p>
+            <input type="text" name="User" placeholder="Enter User Name" required>
+
+            <p>Password</p>
+            <input type="password" name="Password" placeholder="Enter Password" required>
+
+            <p style="color:red">
+                <?php 
+                    if ($error === "1") {
+                        echo "Username does not exist.";
+                    }
+                ?>
+            </p>
+            <input type="submit" value="Login">
+            <a href="index.html">Back</a><br>
+            <a href="#">Forgot Password?</a><br>
+            <a href="register.php">Don't have an account?</a>
+        </form>
+    </div>
+</body>
+</html>
