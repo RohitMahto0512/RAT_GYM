@@ -1,4 +1,4 @@
-# 🐀 RAT-GYM
+#  RAT-GYM
 
 ## 🚀 About the Project
 RAT-GYM is a web-based platform designed to manage and streamline gym operations efficiently.  
